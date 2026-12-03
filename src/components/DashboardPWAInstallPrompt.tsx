@@ -187,7 +187,7 @@ export const DashboardSidebarInstallButton: React.FC<
         className="sb-footer-item mp-sb-pwa-btn"
         onClick={() => void handleClick()}
       >
-        <Download size={17} style={{ color: 'var(--brand-ink, #10b981)', flexShrink: 0 }} />
+        <Download size={17} className="mp-footer-ico-pwa" />
         <span>ثبّت لوحة التحكم كتطبيق</span>
       </button>
 

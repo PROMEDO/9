@@ -31439,7 +31439,158 @@ h6,
 }
 
 /* ========================================================================= */
-/* Mobile-Only Fixed Dashboard Bottom Navigation Dock                        */
+/* UNIFIED NAVIGATION CONTROLLER (SINGLE SOURCE OF TRUTH)                    */
+/* Controls:                                                                 */
+/*   1. Admin Sidebar & Mobile Drawer (.admin-shell .sb / .drawer-panel)     */
+/*   2. Partner/Customer Sidebar & Drawer (.customer-shell .sb / .drawer-panel) */
+/*   3. Partner/Customer Mobile Bottom Dock (.mp-dash-mobile-dock)           */
+/* ========================================================================= */
+
+.admin-shell,
+.customer-shell,
+.mp-dash-mobile-dock {
+  --mp-drawer-z: 9999;
+  --mp-drawer-radius-tablet: 24px;
+  --mp-drawer-head-pad: 16px 18px 14px;
+  --mp-drawer-body-pad: 14px 16px calc(22px + env(safe-area-inset-bottom, 0px));
+  --mp-drawer-logo-h: 34px;
+  --mp-drawer-close-size: 38px;
+  --mp-drawer-close-ico: 18px;
+  --mp-drawer-nav-gap: 6px;
+  --mp-drawer-item-pad: 12px 16px;
+  --mp-drawer-item-min-h: 48px;
+  --mp-drawer-item-font: 15.5px;
+  --mp-drawer-item-ico: 20px;
+  --mp-drawer-item-gap: 12px;
+  --mp-drawer-footer-pad: 12px 14px;
+  --mp-drawer-footer-min-h: 46px;
+  --mp-drawer-footer-font: 15px;
+  --mp-drawer-footer-ico: 19px;
+
+  --mp-dock-z: 900;
+  --mp-dock-btn-min-h: 52px;
+  --mp-dock-lbl-font: 11px;
+  --mp-dock-ico-h: 20px;
+}
+
+/* Shared Sidebar & Drawer Helpers (formerly inline JSX styles) */
+.admin-shell .drawer-panel,
+.customer-shell .drawer-panel {
+  z-index: var(--mp-drawer-z);
+}
+
+.mp-drawer-logo-link,
+.mp-sb-logo-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.admin-shell .mp-drawer-head,
+.customer-shell .mp-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--mp-glass-divider, var(--line));
+  flex-shrink: 0;
+}
+
+.admin-shell .mp-drawer-close,
+.customer-shell .mp-drawer-close {
+  background: var(--mp-glass-control);
+  border: 1px solid var(--mp-glass-border, var(--line));
+  border-radius: 999px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.admin-shell .mp-drawer-body,
+.customer-shell .mp-drawer-body {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 12px calc(20px + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.admin-shell .drawer-panel nav,
+.customer-shell .drawer-panel nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-height: 0;
+}
+
+.admin-shell .mp-nav-label,
+.customer-shell .mp-nav-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-shell .sb .lg .mp-sb-header-stack,
+.customer-shell .sb .lg .mp-sb-header-stack {
+  margin-top: 10px;
+}
+
+.customer-shell .mp-sb-store-card.is-clickable {
+  cursor: pointer;
+}
+
+.customer-shell .mp-sb-store-chevron {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+  color: var(--brand-ink, var(--brand));
+}
+
+.customer-shell .mp-sb-lock-ico {
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.customer-shell .sb nav a.is-locked,
+.customer-shell .drawer-panel nav a.is-locked,
+.mp-dash-mobile-dock-btn.is-locked {
+  opacity: 0.62;
+}
+
+/* Unified Footer Icon Colors */
+.mp-footer-ico-brand {
+  color: var(--brand-ink, var(--brand));
+  flex-shrink: 0;
+}
+
+.mp-footer-ico-warn {
+  color: #f59e0b;
+  flex-shrink: 0;
+}
+
+.mp-footer-ico-wa {
+  color: #25d366;
+  flex-shrink: 0;
+}
+
+.mp-footer-ico-pwa {
+  color: var(--brand-ink, #10b981);
+  flex-shrink: 0;
+}
+
+/* ========================================================================= */
+/* Mobile-Only Fixed Customer/Partner Bottom Navigation Dock                 */
 /* ========================================================================= */
 .mp-dash-mobile-dock {
   display: none;
@@ -31454,7 +31605,7 @@ h6,
     width: 100%;
     max-width: 100vw;
     box-sizing: border-box;
-    z-index: 900;
+    z-index: var(--mp-dock-z);
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     align-items: center;
@@ -31501,7 +31652,7 @@ h6,
   }
 
   .mp-dash-mobile-dock-btn {
-    min-height: 52px;
+    min-height: var(--mp-dock-btn-min-h);
     width: 100%;
     border: 0;
     background: transparent;
@@ -31544,7 +31695,7 @@ h6,
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 20px;
+    height: var(--mp-dock-ico-h);
     line-height: 1;
   }
 
@@ -31607,7 +31758,7 @@ h6,
   }
 
   .mp-dash-mobile-dock-lbl {
-    font-size: 11px;
+    font-size: var(--mp-dock-lbl-font);
     font-weight: 700;
     line-height: 1.15;
     white-space: nowrap;
@@ -31624,135 +31775,156 @@ h6,
   }
 }
 
-/* Mobile-only 30% scale-down for Admin & Customer Dashboard sidebars */
+/* ========================================================================= */
+/* Unified Mobile Drawer Sizing (Full-Screen on Phones, Spacious on Tablet)  */
+/* Applies identically to Admin & Partner/Customer Mobile Drawers            */
+/* ========================================================================= */
 @media (max-width: 960px) {
   html[data-theme] .admin-shell .drawer-panel,
   html[data-theme] .customer-shell .drawer-panel,
   .admin-shell .drawer-panel,
   .customer-shell .drawer-panel {
-    width: min(190px, 56vw) !important;
-    border-start-end-radius: 20px !important;
-    border-end-end-radius: 20px !important;
+    width: 100% !important;
+    max-width: min(440px, 92vw) !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    border-start-end-radius: var(--mp-drawer-radius-tablet) !important;
+    border-end-end-radius: var(--mp-drawer-radius-tablet) !important;
   }
 
   .admin-shell .drawer-panel .mp-drawer-head,
   .customer-shell .drawer-panel .mp-drawer-head {
-    padding: 10px 10px 8px !important;
+    padding: var(--mp-drawer-head-pad) !important;
   }
 
   .admin-shell .drawer-panel .mp-drawer-head img,
   .customer-shell .drawer-panel .mp-drawer-head img {
-    height: 22px !important;
-    width: 41px !important;
+    height: var(--mp-drawer-logo-h) !important;
+    width: auto !important;
   }
 
   .admin-shell .drawer-panel .mp-drawer-close,
   .customer-shell .drawer-panel .mp-drawer-close {
-    width: 24px !important;
-    height: 24px !important;
+    width: var(--mp-drawer-close-size) !important;
+    height: var(--mp-drawer-close-size) !important;
     min-height: 0 !important;
   }
 
   .admin-shell .drawer-panel .mp-drawer-close > svg,
   .customer-shell .drawer-panel .mp-drawer-close > svg {
-    width: 11px !important;
-    height: 11px !important;
+    width: var(--mp-drawer-close-ico) !important;
+    height: var(--mp-drawer-close-ico) !important;
   }
 
   .admin-shell .drawer-panel .mp-drawer-body,
   .customer-shell .drawer-panel .mp-drawer-body {
-    padding: 8px 7px 13px !important;
+    padding: var(--mp-drawer-body-pad) !important;
   }
 
   .customer-shell .drawer-panel .mp-sb-header-stack {
-    gap: 6px !important;
-    margin-bottom: 7px !important;
+    gap: 8px !important;
+    margin-bottom: 12px !important;
   }
 
   .customer-shell .drawer-panel .mp-sb-store-card {
-    padding: 6px 8px !important;
-    border-radius: 8px !important;
-    gap: 2px !important;
+    padding: 12px 14px !important;
+    border-radius: 14px !important;
+    gap: 4px !important;
   }
 
   .customer-shell .drawer-panel .mp-sb-store-row {
-    gap: 5px !important;
+    gap: 8px !important;
   }
 
   .customer-shell .drawer-panel .mp-sb-store-row > svg {
-    width: 10px !important;
-    height: 10px !important;
+    width: 17px !important;
+    height: 17px !important;
   }
 
   .customer-shell .drawer-panel .mp-sb-store-name {
-    font-size: 9.5px !important;
-    line-height: 1.3 !important;
+    font-size: 14.5px !important;
+    line-height: 1.35 !important;
   }
 
   .customer-shell .drawer-panel .mp-sb-store-plan {
-    font-size: 8px !important;
-    padding-inline-start: 15px !important;
-    line-height: 1.3 !important;
+    font-size: 12px !important;
+    padding-inline-start: 25px !important;
+    line-height: 1.35 !important;
   }
 
   .admin-shell .drawer-panel nav,
   .customer-shell .drawer-panel nav {
-    gap: 2px !important;
+    gap: var(--mp-drawer-nav-gap) !important;
+    flex: 1 !important;
   }
 
   .admin-shell .drawer-panel nav button:not(.btn):not(.sb-footer-item),
   .admin-shell .drawer-panel nav a:not(.btn):not(.sb-footer-item),
   .customer-shell .drawer-panel nav button:not(.btn):not(.sb-footer-item),
   .customer-shell .drawer-panel nav a:not(.btn):not(.sb-footer-item) {
-    padding: 7px 10px !important;
-    gap: 7px !important;
-    font-size: 10.5px !important;
-    line-height: 1.35 !important;
-    min-height: 0 !important;
+    padding: var(--mp-drawer-item-pad) !important;
+    gap: var(--mp-drawer-item-gap) !important;
+    font-size: var(--mp-drawer-item-font) !important;
+    line-height: 1.4 !important;
+    min-height: var(--mp-drawer-item-min-h) !important;
   }
 
   .admin-shell .drawer-panel nav button:not(.btn):not(.sb-footer-item) > svg,
   .admin-shell .drawer-panel nav a:not(.btn):not(.sb-footer-item) > svg,
   .customer-shell .drawer-panel nav button:not(.btn):not(.sb-footer-item) > svg,
   .customer-shell .drawer-panel nav a:not(.btn):not(.sb-footer-item) > svg {
-    width: 12px !important;
-    height: 12px !important;
+    width: var(--mp-drawer-item-ico) !important;
+    height: var(--mp-drawer-item-ico) !important;
   }
 
   .admin-shell .drawer-panel .bd,
   .customer-shell .drawer-panel .bd {
-    font-size: 8px !important;
-    padding: 1px 5px !important;
+    font-size: 12px !important;
+    padding: 2px 9px !important;
   }
 
   .customer-shell .drawer-panel .mp-sb-lock-ico {
-    font-size: 8px !important;
+    font-size: 12.5px !important;
   }
 
   .admin-shell .drawer-panel .sb-nav-divider,
   .customer-shell .drawer-panel .sb-nav-divider {
-    margin: 7px 4px 6px !important;
+    margin: auto 4px 10px !important;
   }
 
   .admin-shell .drawer-panel .sb-footer-inline,
   .customer-shell .drawer-panel .sb-footer-inline {
-    gap: 2px !important;
+    gap: 5px !important;
+    padding-top: 2px !important;
   }
 
   .admin-shell .drawer-panel .sb-footer-item,
   .customer-shell .drawer-panel .sb-footer-item {
-    padding: 7px 8.5px !important;
-    gap: 7px !important;
-    border-radius: 7px !important;
-    font-size: 9.5px !important;
-    line-height: 1.35 !important;
-    min-height: 0 !important;
+    padding: var(--mp-drawer-footer-pad) !important;
+    gap: var(--mp-drawer-item-gap) !important;
+    border-radius: 12px !important;
+    font-size: var(--mp-drawer-footer-font) !important;
+    line-height: 1.4 !important;
+    min-height: var(--mp-drawer-footer-min-h) !important;
   }
 
   .admin-shell .drawer-panel .sb-footer-item > svg,
   .customer-shell .drawer-panel .sb-footer-item > svg {
-    width: 12px !important;
-    height: 12px !important;
+    width: var(--mp-drawer-footer-ico) !important;
+    height: var(--mp-drawer-footer-ico) !important;
+  }
+}
+
+/* Edge-to-Edge Full Screen on Mobile Phones */
+@media (max-width: 640px) {
+  html[data-theme] .admin-shell .drawer-panel,
+  html[data-theme] .customer-shell .drawer-panel,
+  .admin-shell .drawer-panel,
+  .customer-shell .drawer-panel {
+    width: 100% !important;
+    max-width: 100vw !important;
+    border-radius: 0 !important;
+    border-inline-end: 0 !important;
   }
 }
 

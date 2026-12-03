@@ -774,8 +774,8 @@ const AdminViewInner: React.FC<AdminViewProps> = ({
       {mobileMenuOpen && (
         <>
           <div className="drawer-backdrop" onClick={() => setMobileMenuOpen(false)} />
-          <aside className="drawer-panel" style={{ zIndex: 9999 }}>
-            <div className="mp-drawer-head" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 14px 12px', borderBottom: '1px solid var(--line)' }}>
+          <aside className="drawer-panel">
+            <div className="mp-drawer-head">
               <a
                 href={getMainSiteUrl('/', site)}
                 onClick={(e) => {
@@ -787,34 +787,23 @@ const AdminViewInner: React.FC<AdminViewProps> = ({
                   setMobileMenuOpen(false);
                   navigateToMainSite('/', onNavigate, site);
                 }}
-                style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer', display: 'flex', alignItems: 'center', textDecoration: 'none' }}
+                className="mp-drawer-logo-link"
                 title="الصفحة الرئيسية للموقع"
               >
-                <AppLogo size={32} />
+                <AppLogo size={34} />
               </a>
               <button
                 type="button"
                 className="mp-drawer-close"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="إغلاق القائمة"
-                style={{
-                  background: 'var(--mp-glass-control)',
-                  border: '1px solid var(--mp-glass-border)',
-                  borderRadius: '999px',
-                  width: '34px',
-                  height: '34px',
-                  display: 'grid',
-                  placeItems: 'center',
-                  cursor: 'pointer',
-                  color: 'var(--ink)',
-                }}
               >
-                <X size={16} />
+                <X size={18} />
               </button>
             </div>
 
-            <div className="mp-drawer-body" style={{ padding: '12px 10px 18px', overflowY: 'auto', flex: 1 }}>
-              <nav style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+            <div className="mp-drawer-body">
+              <nav>
                 {adminTabs.map((tab) => {
                   const IconComp = tab.Icon;
                   const isActive = effectiveTab === tab.id;
@@ -835,7 +824,7 @@ const AdminViewInner: React.FC<AdminViewProps> = ({
                       }}
                     >
                       <IconComp size={17} />
-                      <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{tab.label}</span>
+                      <span className="mp-nav-label">{tab.label}</span>
                       {tab.id === 'reports' && newReportsCount > 0 && (
                         <span className="bd">{newReportsCount}</span>
                       )}
@@ -859,7 +848,7 @@ const AdminViewInner: React.FC<AdminViewProps> = ({
                       navigateToMainSite('/', onNavigate, site);
                     }}
                   >
-                    <Eye size={17} style={{ color: 'var(--brand-ink, var(--brand))', flexShrink: 0 }} />
+                    <Eye size={17} className="mp-footer-ico-brand" />
                     <span>الموقع العام</span>
                   </a>
                   <button
@@ -870,7 +859,7 @@ const AdminViewInner: React.FC<AdminViewProps> = ({
                       onLogout();
                     }}
                   >
-                    <LogOut size={17} style={{ flexShrink: 0 }} />
+                    <LogOut size={17} />
                     <span>تسجيل الخروج</span>
                   </button>
                 </div>
@@ -890,7 +879,7 @@ const AdminViewInner: React.FC<AdminViewProps> = ({
               e.preventDefault();
               navigateToMainSite('/', onNavigate, site);
             }}
-            style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer', display: 'flex', alignItems: 'center', textDecoration: 'none' }}
+            className="mp-sb-logo-link"
             title="العودة للصفحة الرئيسية"
           >
             <AppLogo size={36} />
@@ -913,7 +902,7 @@ const AdminViewInner: React.FC<AdminViewProps> = ({
                 }}
               >
                 <IconComp size={17} />
-                <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{tab.label}</span>
+                <span className="mp-nav-label">{tab.label}</span>
                 {tab.id === 'reports' && newReportsCount > 0 && (
                   <span className="bd">{newReportsCount}</span>
                 )}
@@ -933,7 +922,7 @@ const AdminViewInner: React.FC<AdminViewProps> = ({
                 navigateToMainSite('/', onNavigate, site);
               }}
             >
-              <Eye size={17} style={{ color: 'var(--brand-ink, var(--brand))', flexShrink: 0 }} />
+              <Eye size={17} className="mp-footer-ico-brand" />
               <span>الموقع العام</span>
             </a>
             <button
@@ -941,7 +930,7 @@ const AdminViewInner: React.FC<AdminViewProps> = ({
               className="sb-footer-item is-danger"
               onClick={onLogout}
             >
-              <LogOut size={17} style={{ flexShrink: 0 }} />
+              <LogOut size={17} />
               <span>تسجيل الخروج</span>
             </button>
           </div>

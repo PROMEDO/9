@@ -414,7 +414,7 @@ const DashboardShell: React.FC = () => {
     };
     return (
       <div
-        className={`mp-sb-store-card ${compact ? 'is-compact' : ''}`}
+        className={`mp-sb-store-card ${compact ? 'is-compact' : ''} ${canSwitchBranches ? 'is-clickable' : ''}`}
         role={canSwitchBranches ? 'button' : undefined}
         tabIndex={canSwitchBranches ? 0 : undefined}
         onClick={canSwitchBranches ? triggerSwitch : undefined}
@@ -428,7 +428,6 @@ const DashboardShell: React.FC = () => {
               }
             : undefined
         }
-        style={canSwitchBranches ? { cursor: 'pointer' } : undefined}
         title={canSwitchBranches ? 'اضغط لتبديل الفرع' : activeBranchDisplayName}
       >
         <div className="mp-sb-store-row">
@@ -437,14 +436,7 @@ const DashboardShell: React.FC = () => {
             {activeBranchDisplayName}
           </span>
           {canSwitchBranches && (
-            <ChevronDown
-              size={14}
-              style={{
-                marginInlineStart: 'auto',
-                flexShrink: 0,
-                color: 'var(--brand-ink, var(--brand))',
-              }}
-            />
+            <ChevronDown size={14} className="mp-sb-store-chevron" />
           )}
         </div>
         <div className="mp-sb-store-plan">{localizedPlanTitle}</div>
@@ -467,7 +459,7 @@ const DashboardShell: React.FC = () => {
               void handleReturnToAdmin();
             }}
           >
-            <ArrowRight size={17} style={{ color: 'var(--brand-ink, var(--brand))', flexShrink: 0 }} />
+            <ArrowRight size={17} className="mp-footer-ico-brand" />
             <span>{returningToAdmin ? 'جارٍ الرجوع...' : 'العودة للإدارة'}</span>
           </button>
         )}
@@ -489,7 +481,7 @@ const DashboardShell: React.FC = () => {
             setReportModalOpen(true);
           }}
         >
-          <AlertTriangle size={17} style={{ color: '#f59e0b', flexShrink: 0 }} />
+          <AlertTriangle size={17} className="mp-footer-ico-warn" />
           <span>إبلاغ عن مشكلة</span>
         </button>
 
@@ -502,7 +494,7 @@ const DashboardShell: React.FC = () => {
             if (closeDrawer) setDrawerOpen(false);
           }}
         >
-          <MessageCircle size={17} style={{ color: '#25D366', flexShrink: 0 }} />
+          <MessageCircle size={17} className="mp-footer-ico-wa" />
           <span>احصل على مساعدة</span>
         </a>
 
@@ -514,7 +506,7 @@ const DashboardShell: React.FC = () => {
             onLogout();
           }}
         >
-          <LogOut size={17} style={{ flexShrink: 0 }} />
+          <LogOut size={17} />
           <span>تسجيل الخروج</span>
         </button>
       </div>
@@ -534,8 +526,8 @@ const DashboardShell: React.FC = () => {
       {drawerOpen && (
         <>
           <div className="drawer-backdrop" onClick={() => setDrawerOpen(false)} />
-          <aside className="drawer-panel" style={{ zIndex: 9999 }}>
-            <div className="mp-drawer-head" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 14px 12px', borderBottom: '1px solid var(--line)' }}>
+          <aside className="drawer-panel">
+            <div className="mp-drawer-head">
               <a
                 href={getMainSiteUrl('/', site)}
                 onClick={(e) => {
@@ -547,38 +539,27 @@ const DashboardShell: React.FC = () => {
                   setDrawerOpen(false);
                   navigateToMainSite('/', onNavigate, site);
                 }}
-                style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer', display: 'flex', alignItems: 'center', textDecoration: 'none' }}
+                className="mp-drawer-logo-link"
                 title="الصفحة الرئيسية للموقع"
               >
-                <AppLogo size={32} />
+                <AppLogo size={34} />
               </a>
               <button
                 type="button"
                 className="mp-drawer-close"
                 onClick={() => setDrawerOpen(false)}
                 aria-label="إغلاق القائمة"
-                style={{
-                  background: 'var(--mp-glass-control)',
-                  border: '1px solid var(--mp-glass-border, var(--line))',
-                  borderRadius: '999px',
-                  width: '34px',
-                  height: '34px',
-                  display: 'grid',
-                  placeItems: 'center',
-                  cursor: 'pointer',
-                  color: 'var(--ink)',
-                }}
               >
-                <X size={16} />
+                <X size={18} />
               </button>
             </div>
 
-            <div className="mp-drawer-body" style={{ padding: '12px 10px 18px', overflowY: 'auto', flex: 1 }}>
+            <div className="mp-drawer-body">
               <div className="mp-sb-header-stack">
                 {renderStoreSummaryCard(true, true)}
               </div>
 
-              <nav style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+              <nav>
                 {orderedTabs.map((tab) => {
                   const IconComp = tab.Icon;
                   const isActive = activeTab === tab.id;
@@ -588,7 +569,7 @@ const DashboardShell: React.FC = () => {
                     <a
                       key={tab.id}
                       href={getTabHref(tab.id)}
-                      className={isActive ? 'on' : ''}
+                      className={`${isActive ? 'on' : ''} ${isLocked ? 'is-locked' : ''}`.trim()}
                       onPointerEnter={() => void TAB_PREFETCHERS[tab.id]?.()}
                       onFocus={() => void TAB_PREFETCHERS[tab.id]?.()}
                       onClick={(e) => {
@@ -601,17 +582,16 @@ const DashboardShell: React.FC = () => {
                         setIsItemEditorOpen(false);
                         setDrawerOpen(false);
                       }}
-                      style={isLocked ? { opacity: 0.62 } : undefined}
                     >
                       <IconComp size={17} />
-                      <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      <span className="mp-nav-label">
                         {label}
                       </span>
                       {tab.id === 'orders' && newOrdersCount > 0 && (
                         <span className="bd">{newOrdersCount}</span>
                       )}
                       {isLocked && (
-                        <span className="mp-sb-lock-ico" style={{ fontSize: '11px', flexShrink: 0 }} title={lockedTooltip}>
+                        <span className="mp-sb-lock-ico" title={lockedTooltip}>
                           🔒
                         </span>
                       )}
@@ -636,13 +616,13 @@ const DashboardShell: React.FC = () => {
               e.preventDefault();
               navigateToMainSite('/', onNavigate, site);
             }}
-            style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer', display: 'flex', alignItems: 'center', textDecoration: 'none' }}
+            className="mp-sb-logo-link"
             title="العودة للصفحة الرئيسية"
           >
             <AppLogo size={36} />
           </a>
 
-          <div className="mp-sb-header-stack" style={{ marginTop: '10px' }}>
+          <div className="mp-sb-header-stack">
             {renderStoreSummaryCard()}
           </div>
         </div>
@@ -657,8 +637,7 @@ const DashboardShell: React.FC = () => {
               <a
                 key={tab.id}
                 href={getTabHref(tab.id)}
-                className={isActive ? 'on' : ''}
-                style={isLocked ? { opacity: 0.62 } : undefined}
+                className={`${isActive ? 'on' : ''} ${isLocked ? 'is-locked' : ''}`.trim()}
                 onPointerEnter={() => void TAB_PREFETCHERS[tab.id]?.()}
                 onFocus={() => void TAB_PREFETCHERS[tab.id]?.()}
                 onClick={(e) => {
@@ -669,14 +648,14 @@ const DashboardShell: React.FC = () => {
                 }}
               >
                 <IconComp size={17} />
-                <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <span className="mp-nav-label">
                   {label}
                 </span>
                 {tab.id === 'orders' && newOrdersCount > 0 && (
                   <span className="bd">{newOrdersCount}</span>
                 )}
                 {isLocked && (
-                  <span style={{ fontSize: '11px', flexShrink: 0 }} title={lockedTooltip}>
+                  <span className="mp-sb-lock-ico" title={lockedTooltip}>
                     🔒
                   </span>
                 )}
@@ -906,8 +885,7 @@ const DashboardShell: React.FC = () => {
                 <button
                   key={tab.id}
                   type="button"
-                  className={`mp-dash-mobile-dock-btn${isActive ? ' is-active' : ''}`}
-                  style={isLocked ? { opacity: 0.65 } : undefined}
+                  className={`mp-dash-mobile-dock-btn${isActive ? ' is-active' : ''}${isLocked ? ' is-locked' : ''}`}
                   onPointerEnter={() => void TAB_PREFETCHERS[tab.id]?.()}
                   onFocus={() => void TAB_PREFETCHERS[tab.id]?.()}
                   onClick={() => {
