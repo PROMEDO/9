@@ -4235,7 +4235,11 @@ export function getAdminNotes(): AdminNote[] {
 export async function fetchNotesDocument(): Promise<NotesDocumentPayload | null> {
   if (typeof fetch === 'undefined') return null;
   try {
-    const res = await fetch('/api/notes', { cache: 'no-store', credentials: 'include' });
+    const res = await fetch('/api/notes', {
+      cache: 'no-store',
+      credentials: 'include',
+      headers: getAuthHeaders(),
+    });
     if (!res.ok) return null;
     const data = (await res.json()) as NotesDocumentPayload;
     if (Array.isArray(data.notes)) {
@@ -4257,7 +4261,7 @@ export async function saveNoteToDocument(note: AdminNote): Promise<NotesDocument
   try {
     const res = await fetch('/api/notes', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
       credentials: 'include',
       cache: 'no-store',
       body: JSON.stringify({ action: 'save', note }),

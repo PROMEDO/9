@@ -759,7 +759,6 @@ const AdminViewInner: React.FC<AdminViewProps> = ({
   const activePageTitle = effectiveTab === 'account' ? customAdminLabel('account', 'حسابك') : activeTabInfo?.label;
   const showBottomSaveButton =
     effectiveTab === 'home_editor' ||
-    effectiveTab === 'notes' ||
     effectiveTab === 'settings' ||
     effectiveTab === 'account';
 

@@ -783,6 +783,7 @@ export interface AdminNote {
   updatedAt?: number;
   text?: string;
   at?: string | number;
+  media?: MediaLibraryItem[];
   [key: string]: any;
 }
 

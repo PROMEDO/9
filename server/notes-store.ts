@@ -3,6 +3,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+export interface StoredNoteMediaItem {
+  id: string;
+  name: string;
+  url: string;
+  createdAt?: number;
+}
+
 export interface StoredNote {
   id: string;
   title: string;
@@ -14,11 +21,45 @@ export interface StoredNote {
   createdAt?: number;
   updatedAt?: number;
   pinned?: boolean;
+  media?: StoredNoteMediaItem[];
 }
 
 let memoryNotes: StoredNote[] = [];
 
+function sanitizeMediaList(rawMedia: unknown): StoredNoteMediaItem[] | undefined {
+  if (!Array.isArray(rawMedia)) return undefined;
+  const cleaned: StoredNoteMediaItem[] = [];
+  const seenUrls = new Set<string>();
+  for (const entry of rawMedia) {
+    if (!entry || typeof entry !== 'object') continue;
+    const item = entry as Partial<StoredNoteMediaItem>;
+    const id = String(item.id || '').trim().slice(0, 64);
+    const url = String(item.url || '').trim();
+    if (!id || !url) continue;
+    if (
+      !url.startsWith('/uploads/') &&
+      !url.startsWith('/api/media/file/') &&
+      !url.startsWith('https://') &&
+      !url.startsWith('http://') &&
+      !url.startsWith('data:image/')
+    ) {
+      continue;
+    }
+    if (seenUrls.has(url)) continue;
+    seenUrls.add(url);
+    cleaned.push({
+      id,
+      name: String(item.name || 'image.jpg').slice(0, 180),
+      url: url.slice(0, 500000),
+      createdAt: Number(item.createdAt) || Date.now(),
+    });
+    if (cleaned.length >= 200) break;
+  }
+  return cleaned;
+}
+
 function sanitizeNote(raw: StoredNote): StoredNote {
+  const sanitizedMedia = sanitizeMediaList(raw.media);
   return {
     id: String(raw.id).slice(0, 64),
     title: String(raw.title || 'ملاحظة جديدة').slice(0, 300),
@@ -30,6 +71,7 @@ function sanitizeNote(raw: StoredNote): StoredNote {
     createdAt: Number(raw.createdAt) || Date.now(),
     updatedAt: Number(raw.updatedAt) || Date.now(),
     pinned: Boolean(raw.pinned),
+    ...(sanitizedMedia !== undefined ? { media: sanitizedMedia } : {}),
   };
 }
 

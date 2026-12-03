@@ -3282,7 +3282,8 @@ app.post('/api/dashboard/media/delete-file', async (req, res) => {
         !k.startsWith('restaurants/') &&
         !k.startsWith('cats/') &&
         !k.startsWith('items/') &&
-        !k.startsWith('reports/')
+        !k.startsWith('reports/') &&
+        !k.startsWith('notes/')
       ) {
         continue;
       }
