@@ -31450,22 +31450,22 @@ h6,
 .customer-shell,
 .mp-dash-mobile-dock {
   --mp-drawer-z: 9999;
-  --mp-drawer-radius-tablet: 24px;
-  --mp-drawer-head-pad: 16px 18px 14px;
-  --mp-drawer-body-pad: 14px 16px calc(22px + env(safe-area-inset-bottom, 0px));
-  --mp-drawer-logo-h: 34px;
-  --mp-drawer-close-size: 38px;
-  --mp-drawer-close-ico: 18px;
+  --mp-drawer-radius-tablet: 22px;
+  --mp-drawer-head-pad: 14px 12px 12px;
+  --mp-drawer-body-pad: 12px 10px calc(18px + env(safe-area-inset-bottom, 0px));
+  --mp-drawer-logo-h: 28px;
+  --mp-drawer-close-size: 32px;
+  --mp-drawer-close-ico: 15px;
   --mp-drawer-nav-gap: 6px;
-  --mp-drawer-item-pad: 12px 16px;
-  --mp-drawer-item-min-h: 48px;
-  --mp-drawer-item-font: 15.5px;
-  --mp-drawer-item-ico: 20px;
-  --mp-drawer-item-gap: 12px;
-  --mp-drawer-footer-pad: 12px 14px;
-  --mp-drawer-footer-min-h: 46px;
-  --mp-drawer-footer-font: 15px;
-  --mp-drawer-footer-ico: 19px;
+  --mp-drawer-item-pad: 11px 11px;
+  --mp-drawer-item-min-h: 46px;
+  --mp-drawer-item-font: 13px;
+  --mp-drawer-item-ico: 17px;
+  --mp-drawer-item-gap: 9px;
+  --mp-drawer-footer-pad: 10px 11px;
+  --mp-drawer-footer-min-h: 44px;
+  --mp-drawer-footer-font: 12.5px;
+  --mp-drawer-footer-ico: 16px;
 
   --mp-dock-z: 900;
   --mp-dock-btn-min-h: 52px;
@@ -31776,7 +31776,7 @@ h6,
 }
 
 /* ========================================================================= */
-/* Unified Mobile Drawer Sizing (Full-Screen on Phones, Spacious on Tablet)  */
+/* Unified Mobile Drawer Sizing (Half-Screen Width, Spaced Height)           */
 /* Applies identically to Admin & Partner/Customer Mobile Drawers            */
 /* ========================================================================= */
 @media (max-width: 960px) {
@@ -31784,8 +31784,9 @@ h6,
   html[data-theme] .customer-shell .drawer-panel,
   .admin-shell .drawer-panel,
   .customer-shell .drawer-panel {
-    width: 100% !important;
-    max-width: min(440px, 92vw) !important;
+    width: 50vw !important;
+    min-width: 196px !important;
+    max-width: 280px !important;
     height: 100vh !important;
     height: 100dvh !important;
     border-start-end-radius: var(--mp-drawer-radius-tablet) !important;
@@ -31822,33 +31823,33 @@ h6,
   }
 
   .customer-shell .drawer-panel .mp-sb-header-stack {
-    gap: 8px !important;
-    margin-bottom: 12px !important;
+    gap: 6px !important;
+    margin-bottom: 10px !important;
   }
 
   .customer-shell .drawer-panel .mp-sb-store-card {
-    padding: 12px 14px !important;
-    border-radius: 14px !important;
-    gap: 4px !important;
+    padding: 9px 10px !important;
+    border-radius: 12px !important;
+    gap: 3px !important;
   }
 
   .customer-shell .drawer-panel .mp-sb-store-row {
-    gap: 8px !important;
+    gap: 6px !important;
   }
 
   .customer-shell .drawer-panel .mp-sb-store-row > svg {
-    width: 17px !important;
-    height: 17px !important;
+    width: 14px !important;
+    height: 14px !important;
   }
 
   .customer-shell .drawer-panel .mp-sb-store-name {
-    font-size: 14.5px !important;
+    font-size: 12.5px !important;
     line-height: 1.35 !important;
   }
 
   .customer-shell .drawer-panel .mp-sb-store-plan {
-    font-size: 12px !important;
-    padding-inline-start: 25px !important;
+    font-size: 10.5px !important;
+    padding-inline-start: 20px !important;
     line-height: 1.35 !important;
   }
 
@@ -31912,19 +31913,6 @@ h6,
   .customer-shell .drawer-panel .sb-footer-item > svg {
     width: var(--mp-drawer-footer-ico) !important;
     height: var(--mp-drawer-footer-ico) !important;
-  }
-}
-
-/* Edge-to-Edge Full Screen on Mobile Phones */
-@media (max-width: 640px) {
-  html[data-theme] .admin-shell .drawer-panel,
-  html[data-theme] .customer-shell .drawer-panel,
-  .admin-shell .drawer-panel,
-  .customer-shell .drawer-panel {
-    width: 100% !important;
-    max-width: 100vw !important;
-    border-radius: 0 !important;
-    border-inline-end: 0 !important;
   }
 }
 
